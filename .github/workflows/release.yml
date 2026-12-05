@@ -25,7 +25,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
-          registry-url: https://registry.npmjs.org
 
       - name: Install
         run: npm ci
@@ -37,4 +36,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
-        run: npx --yes semantic-release@24
+        run: |
+          npm install --no-save semantic-release@24 @semantic-release/exec@6
+          npx semantic-release

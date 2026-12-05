@@ -26,12 +26,38 @@ function enabled() {
 function makeFlake(fromTop) {
   return {
     x: Math.random() * width,
-    y: fromTop ? -8 : Math.random() * height,
+    y: fromTop ? -12 : Math.random() * height,
     r: 1 + Math.random() * 2,
     vy: 18 + Math.random() * 28,
     vx: -8 + Math.random() * 16,
     o: 0.35 + Math.random() * 0.45,
+    rot: Math.random() * Math.PI * 2,
+    dr: -0.4 + Math.random() * 0.8,
   }
+}
+
+function drawSnowflake(context, x, y, size, rotation) {
+  context.save()
+  context.translate(x, y)
+  context.rotate(rotation)
+  context.lineCap = 'round'
+  context.lineJoin = 'round'
+  context.lineWidth = Math.max(0.45, size * 0.38)
+  const arm = size * 2.75
+  const branchAt = arm * 0.55
+  const branchLen = arm * 0.34
+  for (let i = 0; i < 6; i++) {
+    context.beginPath()
+    context.moveTo(0, 0)
+    context.lineTo(0, -arm)
+    context.moveTo(0, -branchAt)
+    context.lineTo(branchLen * 0.5, -(branchAt + branchLen * 0.38))
+    context.moveTo(0, -branchAt)
+    context.lineTo(-branchLen * 0.5, -(branchAt + branchLen * 0.38))
+    context.stroke()
+    context.rotate(Math.PI / 3)
+  }
+  context.restore()
 }
 
 function resize() {
@@ -58,11 +84,12 @@ function draw(time) {
   const step = Math.min((time - (draw.last || time)) / 1000, 0.05)
   draw.last = time
   context.clearRect(0, 0, width, height)
-  context.fillStyle = '#fff'
+  context.strokeStyle = '#fff'
   for (const flake of flakes) {
     flake.y += flake.vy * step
     flake.x += flake.vx * step
-    if (flake.y > height + 6) {
+    flake.rot += flake.dr * step
+    if (flake.y > height + 12) {
       const next = makeFlake(true)
       flake.x = next.x
       flake.y = next.y
@@ -70,11 +97,11 @@ function draw(time) {
       flake.vy = next.vy
       flake.vx = next.vx
       flake.o = next.o
+      flake.rot = next.rot
+      flake.dr = next.dr
     }
     context.globalAlpha = flake.o
-    context.beginPath()
-    context.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2)
-    context.fill()
+    drawSnowflake(context, flake.x, flake.y, flake.r, flake.rot)
   }
   context.globalAlpha = 1
   frame = window.requestAnimationFrame(draw)

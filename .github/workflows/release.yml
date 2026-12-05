@@ -37,5 +37,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
         run: |
+          npm install -g npm@11.21.3
           npm install --no-save semantic-release@24 @semantic-release/exec@6
           npx semantic-release

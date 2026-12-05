@@ -5,6 +5,8 @@
     "@semantic-release/release-notes-generator",
     ["@semantic-release/npm", { "npmPublish": false }],
     "@semantic-release/github",
-    ["@semantic-release/exec", { "publishCmd": "npm publish --access public --loglevel verbose" }]
+    ["@semantic-release/exec", {
+      "publishCmd": "\"$(dirname \"$(node -p process.execPath)\")/npm\" publish --access public --loglevel verbose"
+    }]
   ]
 }

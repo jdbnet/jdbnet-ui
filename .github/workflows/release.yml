@@ -5,6 +5,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      provenance:
+        description: Publish with npm provenance (disable to recover a stuck release)
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -36,7 +41,7 @@ jobs:
       - name: Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_CONFIG_PROVENANCE: true
+          NPM_CONFIG_PROVENANCE: ${{ github.event_name != 'workflow_dispatch' || inputs.provenance }}
         run: |
           npm install -g npm@11.21.3
           npm install --no-save semantic-release@24 @semantic-release/exec@6

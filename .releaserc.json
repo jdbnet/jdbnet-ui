@@ -6,7 +6,7 @@
     ["@semantic-release/npm", { "npmPublish": false }],
     "@semantic-release/github",
     ["@semantic-release/exec", {
-      "publishCmd": "\"$(dirname \"$(node -p process.execPath)\")/npm\" publish --access public --loglevel verbose"
+      "publishCmd": "bash scripts/npm-publish.sh"
     }]
   ]
 }

@@ -30,7 +30,7 @@ function makeFlake(fromTop) {
     r: 1 + Math.random() * 2,
     vy: 18 + Math.random() * 28,
     vx: -8 + Math.random() * 16,
-    o: 0.35 + Math.random() * 0.45,
+    o: 0.18 + Math.random() * 0.28,
     rot: Math.random() * Math.PI * 2,
     dr: -0.4 + Math.random() * 0.8,
   }

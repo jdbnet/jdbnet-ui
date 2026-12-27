@@ -2,6 +2,37 @@
 
 Shared Vue 3 interface for JDB-NET apps. Mint accent `#1ebe8a`, IBM Plex Sans, and a light or dark glass surface.
 
+<p align="center">
+  <img src="img/screenshots/tour.webp" alt="A tour of the @jdbnet/ui playground: dark theme, modal, toasts and light theme" />
+</p>
+
+## Screenshots
+
+Click any screenshot to see it full size. All data shown is made up. These are from the [playground](#playground).
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="img/screenshots/playground.png"><img src="img/screenshots/playground.png" alt="Playground, dark" /></a>
+      <br /><sub>Playground, dark</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="img/screenshots/modal.png"><img src="img/screenshots/modal.png" alt="JdbModal" /></a>
+      <br /><sub>JdbModal</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="img/screenshots/toasts.png"><img src="img/screenshots/toasts.png" alt="Toasts" /></a>
+      <br /><sub>Toasts</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="img/screenshots/light.png"><img src="img/screenshots/light.png" alt="Light theme" /></a>
+      <br /><sub>Light theme</sub>
+    </td>
+  </tr>
+</table>
+
 ## Install
 
 ```bash
@@ -76,6 +107,7 @@ toast.error('Could not save.', { duration: 0 })
 | `JdbBanner` | Page banner, `info` or `error` |
 | `JdbModal` | Dialog above the snow, Escape and backdrop close it |
 | `JdbToast` | One toast. Prefer `useToast()` so the plugin places it |
+| `JdbSnow` | The December snow canvas. The plugin mounts it for you; exported, not globally registered |
 
 `JdbLayout` nav items look like `{ to, label, icon, match, badge }`. `icon` is a component from `@lucide/vue`. `match` is an optional `(path) => boolean`. The `footer` slot is the bottom of the sidebar.
 
